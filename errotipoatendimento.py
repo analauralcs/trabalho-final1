@@ -1,0 +1,2 @@
+class ErroTipoAtendimento(Exception):
+    pass

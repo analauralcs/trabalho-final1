@@ -1,0 +1,2 @@
+class ErroListaVazia(Exception):
+    pass

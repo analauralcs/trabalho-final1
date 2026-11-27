@@ -1,0 +1,2 @@
+class ErroAtendimentoFinalizado(Exception):
+    pass

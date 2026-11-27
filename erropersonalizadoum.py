@@ -1,0 +1,2 @@
+class ErrovalorFixo(Exception):
+    pass
