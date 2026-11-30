@@ -1,8 +1,8 @@
 from atendimento import Atendimento
 
 class AtendimentoEmergencia(Atendimento):
-    def __init__(self, animal, profissional, data, horario):
-        super().__init__(animal, profissional, data, horario)
+    def __init__(self, data, horario):
+        super().__init__(data, horario)
         self._taxa_emergencia = 200.0
 
     def calcular_valor(self):

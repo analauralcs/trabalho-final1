@@ -6,7 +6,10 @@ from emergencia import AtendimentoEmergencia
 from errolistavazia import ErroListaVazia
 from erroatendimentofinalizado import ErroAtendimentoFinalizado
 from errotipoatendimento import ErroTipoAtendimento
-
+from cadastro import Cadastro
+from cadastroanimal import CadastrarAnimal
+from cadastrotutor import CadastrarTutor
+from cadastroprofissional import CadastrarProfissional
 
 def main():
     sistema = Gerenciador()
@@ -33,31 +36,26 @@ def main():
 
         # CADASTRAR ANIMAL E TUTOR
         if opcao == "1":
-            animal = input("Nome do animal: ").strip()
-            tutor = input("Nome do tutor: ").strip()
-
-            if animal == "":
-                print("ERRO: O nome do animal não pode ficar vazio.")
-
-            elif tutor == "":
-                print("ERRO: O nome do tutor não pode ficar vazio.")
-
-            else:
-                animais.append(animal)
-                tutores.append(tutor)
-
-                print("Animal e tutor cadastrados com sucesso!")
+            animaloututor = input("Você deseja cadastrar um animal ou um tutor?")
+            if animaloututor.lower()!="animal" and animaloututor.lower()!= "tutor":
+                print("erro! Opção inválida")
+            elif animaloututor.lower() == "animal":
+                CadastrarAnimal.cadastrar(CadastrarAnimal([]))
+            elif animaloututor.lower() == "tutor":
+                CadastrarTutor.cadastrar(CadastrarTutor([]))
+            
 
         # CADASTRAR PROFISSIONAL
         elif opcao == "2":
-            profissional = input("Nome do profissional: ").strip()
+           CadastrarProfissional.cadastrar(CadastrarProfissional([]))
+            # profissional = input("Nome do profissional: ").strip()
 
-            if profissional == "":
-                print("ERRO: O nome do profissional não pode ficar vazio.")
+            # if profissional == "":
+            #     print("ERRO: O nome do profissional não pode ficar vazio.")
 
-            else:
-                profissionais.append(profissional)
-                print("Profissional cadastrado com sucesso!")
+            # else:
+            #     profissionais.append(profissional)
+            #     print("Profissional cadastrado com sucesso!")
 
         # AGENDAR ATENDIMENTO
         elif opcao == "3":
@@ -209,6 +207,8 @@ def main():
         else:
             print("ERRO: Opção inválida!")
 
-
+# valor1 = AtendimentoRotina("07/10", "10;30")
+# valor2 = AtendimentoEmergencia("08/10", "11:15")
+# valor3 = ConsultaEspecial("Francisca", "Yan", "Raio-X", 40.00, "10/10","14:00")
 if __name__ == "__main__":
     main()

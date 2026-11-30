@@ -3,7 +3,7 @@ from consultaespecial import ConsultaEspecial
 from emergencia import AtendimentoEmergencia
 from atendimentorotina import AtendimentoRotina
 from errotipoatendimento import ErroTipoAtendimento
-from errolistvazia import ErroListaVazia
+from errolistavazia import ErroListaVazia
 from erroatendimentofinalizado import ErroAtendimentoFinalizado
 
 class Gerenciador:
